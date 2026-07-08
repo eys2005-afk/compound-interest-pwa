@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>מחשבון ריבית דריבית</title>
+<meta name="description" content="מחשבון ריבית דריבית עם השוואת תרחישים והתאמה לאינפלציה, עובד לגמרי אופליין">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ריבית דריבית">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>📈 מחשבון ריבית דריבית</h1>
+  <p>חישוב, השוואת תרחישים והתאמה לאינפלציה — הכל בטלפון שלך, בלי אינטרנט</p>
+  <div class="offline-badge" id="offlineBadge" style="display:none">⚡ עובד גם אופליין</div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>🧮 תרחישים לחישוב</h2>
+    <div class="scenarios" id="scenariosContainer"></div>
+    <div class="actions-row" style="margin-top:14px">
+      <button class="btn-ghost btn-small" id="addScenarioBtn" type="button">➕ הוסף תרחיש להשוואה</button>
+    </div>
+    <div class="actions-row" style="margin-top:12px">
+      <button class="btn-primary" id="calcBtn" type="button">חשב</button>
+      <button class="btn-secondary" id="saveBtn" type="button">💾 שמור חישוב</button>
+    </div>
+  </section>
+
+  <section class="card results" id="resultsCard">
+    <h2>📊 תוצאות</h2>
+    <table class="result-table" id="resultTable">
+      <thead>
+        <tr>
+          <th></th>
+          <th>תרחיש</th>
+          <th>סה"כ הפקדות</th>
+          <th>ערך סופי (נומינלי)</th>
+          <th>ערך ריאלי</th>
+          <th>רווח</th>
+        </tr>
+      </thead>
+      <tbody id="resultTableBody"></tbody>
+    </table>
+
+    <canvas id="chart" width="680" height="260" style="margin-top:14px"></canvas>
+    <div class="chart-legend" id="chartLegend"></div>
+    <p class="tip">קו מלא = ערך נומינלי (לא מתואם). קו מקווקו = ערך ריאלי מתואם לאינפלציה, אם הוזן אחוז אינפלציה.</p>
+  </section>
+
+  <section class="card">
+    <h2>🗂 חישובים שמורים</h2>
+    <div class="saved-list" id="savedList"></div>
+    <p class="empty-note" id="savedEmptyNote">עדיין אין חישובים שמורים במכשיר הזה</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<template id="scenarioTemplate">
+  <div class="scenario" data-idx="">
+    <div class="scenario-head">
+      <div class="scenario-title-wrap">
+        <span class="dot"></span>
+        <input type="text" class="scenario-name" value="תרחיש">
+      </div>
+      <button class="remove-scenario" type="button" title="הסר תרחיש">✕</button>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label>קרן התחלתית (₪)</label>
+        <input type="number" class="in-principal" value="10000" min="0" step="100">
+      </div>
+      <div class="field">
+        <label>ריבית שנתית (%)</label>
+        <input type="number" class="in-rate" value="6" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label>תקופה (שנים)</label>
+        <input type="number" class="in-years" value="10" min="1" step="1">
+      </div>
+      <div class="field">
+        <label>תדירות ריבית</label>
+        <select class="in-freq">
+          <option value="1">שנתי</option>
+          <option value="4">רבעוני</option>
+          <option value="12" selected>חודשי</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>הפקדה נוספת (₪)</label>
+        <input type="number" class="in-contribution" value="500" min="0" step="50">
+      </div>
+      <div class="field">
+        <label>תדירות הפקדה</label>
+        <select class="in-contrib-freq">
+          <option value="monthly" selected>חודשית</option>
+          <option value="yearly">שנתית</option>
+        </select>
+      </div>
+      <div class="field span2">
+        <label>אינפלציה שנתית משוערת (%) — לחישוב ערך ריאלי</label>
+        <input type="number" class="in-inflation" value="3" min="0" step="0.1">
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
